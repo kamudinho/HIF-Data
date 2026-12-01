@@ -5,6 +5,8 @@ import streamlit as st
 from streamlit_option_menu import option_menu
 import pandas as pd
 from datetime import datetime
+import base64
+from pathlib import Path
 
 # Sikr at vi kan finde vores egne moduler
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -43,6 +45,9 @@ def render_hif_header(titel):
         </div>
     ''', unsafe_allow_html=True)
 
+@st.cache_data
+def get_base64_image(image_path_str: str) -> str:
+    return base64.b64encode(Path(image_path_str).read_bytes()).decode("utf-8")
 
 # --- 1.5. OPGAVE DIALOG VED LOGIN ---
 @st.dialog("Ny opgave kræver handling")
@@ -97,6 +102,9 @@ if "logged_in" not in st.session_state:
     st.session_state["logged_in"] = False
 
 if not st.session_state["logged_in"]:
+    img_path = Path(__file__).parent / "kimd.jpg"
+    img_base64 = get_base64_image(str(img_path))
+
     st.markdown(f"""
         <style>
             [data-testid="stAppViewContainer"] {{ padding: 0 !important; }}
@@ -104,8 +112,8 @@ if not st.session_state["logged_in"]:
             .stApp {{ background: linear-gradient(to right, white 35%, transparent 35%); }}
             [data-testid="stAppViewContainer"]::before {{
                 content: ""; position: fixed; right: 0; top: 0; width: 65%; height: 100vh;
-                background-image: url('kimd.jpg');
-                background-size: cover; background-position: left; opacity: 0.7; 
+                background-image: url("data:image/jpeg;base64,{img_base64}");
+                background-size: cover; background-position: left; opacity: 0.7;
             }}
         </style>
     """, unsafe_allow_html=True)
