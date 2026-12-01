@@ -103,18 +103,45 @@ if "logged_in" not in st.session_state:
 
 if not st.session_state["logged_in"]:
     img_path = Path(__file__).parent / "kimd.jpg"
-    img_base64 = get_base64_image(str(img_path))
+
+    if img_path.exists():
+        img_base64 = get_base64_image(str(img_path))
+        bg_css = f"""
+            [data-testid="stAppViewContainer"]::before {{
+                content: "";
+                position: fixed;
+                right: 0;
+                top: 0;
+                width: 65%;
+                height: 100vh;
+                background-image: url("data:image/jpeg;base64,{img_base64}");
+                background-size: cover;
+                background-position: left;
+                opacity: 0.7;
+                z-index: 0;
+                pointer-events: none;
+            }}
+        """
+    else:
+        st.warning(f"Fandt ikke billedet på stien: {img_path}")
+        bg_css = ""
 
     st.markdown(f"""
         <style>
-            [data-testid="stAppViewContainer"] {{ padding: 0 !important; }}
-            [data-testid="stHeader"] {{ display: none; }}
-            .stApp {{ background: linear-gradient(to right, white 35%, transparent 35%); }}
-            [data-testid="stAppViewContainer"]::before {{
-                content: ""; position: fixed; right: 0; top: 0; width: 65%; height: 100vh;
-                background-image: url("data:image/jpeg;base64,{img_base64}");
-                background-size: cover; background-position: left; opacity: 0.7;
+            [data-testid="stAppViewContainer"] {{
+                padding: 0 !important;
+                background: transparent !important;
             }}
+            [data-testid="stHeader"] {{ display: none; }}
+            .stApp {{
+                background: linear-gradient(to right, white 35%, rgba(255, 255, 255, 0) 35%) !important;
+            }}
+            [data-testid="stAppViewContainer"] > .main {{
+                position: relative;
+                z-index: 1;
+                background: transparent !important;
+            }}
+            {bg_css}
         </style>
     """, unsafe_allow_html=True)
 
