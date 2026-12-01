@@ -104,7 +104,7 @@ if not st.session_state["logged_in"]:
             .stApp {{ background: linear-gradient(to right, white 35%, transparent 35%); }}
             [data-testid="stAppViewContainer"]::before {{
                 content: ""; position: fixed; right: 0; top: 0; width: 65%; height: 100vh;
-                background-image: url('https://scontent.fcph3-1.fna.fbcdn.net/v/t39.30808-6/856014889_1715191213945757_4449455301350391931_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=na9HOJaP6VoQ7kNvwF8R3lM&_nc_oc=AdrPI6I9CB5d_h0AzWgH4p4muvX5HnT5P0VP8UWYk7sPqrxx2wfbpHItBMzAFQukQWs&_nc_zt=23&_nc_ht=scontent.fcph3-1.fna&_nc_gid=hZpYsLGbmEFgB5YwRgkyJA&_nc_ss=7b3a8&oh=00_AQW_xK1PtyytdTO17DdgW9NDctUD1j8lcssA9w4dYcLZpw&oe=6B148C5B?format=1500w');
+                background-image: url('https://scontent.fcph3-1.fna.fbcdn.net/v/t39.30808-6/856014889_1715191213945757_4449455301350391931_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=na9HOJaP6VoQ7kNvwF8R3lM&_nc_oc=AdrPI6I9CB5d_h0AzWgH4p4muvX5HnT5P0VP8UWYk7sPqrxx2wfbpHItBMzAFQukQWs&_nc_zt=23&_nc_ht=scontent.fcph3-1.fna&_nc_gid=hZpYsLGbmEFgB5YwRgkyJA&_nc_ss=7b3a8&oh=00_AQW_xK1PtyytdTO17DdgW9NDctUD1j8lcssA9w4dYcLZpw&oe=6B148C5B');
                 background-size: cover; background-position: left; opacity: 0.7; 
             }}
         </style>
